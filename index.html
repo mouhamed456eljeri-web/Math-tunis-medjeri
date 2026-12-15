@@ -76,6 +76,359 @@ footer{text-align:center;background:var(--navy);color:#dbe8f7;padding:25px 5%;ma
 </div>/a>
    <a class="level" href="#resources"><strong>2 ثانوي</strong>رياضيات</a>
    <a class="level" href="#resources"><strong>3 ثانوي</strong>رياضيات</a>
+    <!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math-Tunis-Medjeri</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef2f5;
+    color: #202b3a;
+}
+
+header {
+    background: #102b50;
+    color: white;
+    padding: 22px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+header p {
+    color: #d4e4ff;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 190px 1fr 300px;
+    gap: 18px;
+    max-width: 1400px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.menu, .sommaire, .lecteur {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.menu h3, .sommaire h2 {
+    text-align: center;
+}
+
+.menu button {
+    width: 100%;
+    padding: 15px 8px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 9px;
+    background: #e5edf8;
+    color: #153d70;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.menu button:hover,
+.menu button.active {
+    background: #164b85;
+    color: white;
+}
+
+.chapter {
+    background: #f5f7fa;
+    border: 1px solid #dce3ed;
+    border-radius: 10px;
+    padding: 13px;
+    margin: 10px 0;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.chapter:hover {
+    background: #e3efff;
+    border-color: #3976bd;
+}
+
+.chapter strong {
+    display: block;
+    color: #183c68;
+    margin-bottom: 5px;
+}
+
+.chapter small {
+    color: #65758a;
+}
+
+.cover {
+    background: linear-gradient(150deg, #111827, #064078);
+    color: white;
+    min-height: 380px;
+    padding: 35px 15px;
+    text-align: center;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.cover h2 {
+    font-size: 29px;
+}
+
+.cover p {
+    color: #dceaff;
+    line-height: 1.7;
+}
+
+.action {
+    display: block;
+    text-decoration: none;
+    background: #164b85;
+    color: white;
+    padding: 13px;
+    margin: 10px 0;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    font-weight: bold;
+}
+
+.action:hover {
+    background: #0d315c;
+}
+
+#pdfViewer {
+    width: 100%;
+    height: 650px;
+    border: 0;
+    border-radius: 8px;
+    margin-top: 15px;
+    background: #eee;
+}
+
+footer {
+    background: #102b50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+@media(max-width: 900px) {
+    .container {
+        grid-template-columns: 1fr 1fr;
+    }
+    .menu {
+        grid-column: 1 / -1;
+    }
+}
+
+@media(max-width: 600px) {
+    .container {
+        grid-template-columns: 1fr;
+        margin: 10px auto;
+    }
+    header h1 {
+        font-size: 22px;
+    }
+    #pdfViewer {
+        height: 500px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Math-Tunis-Medjeri</h1>
+    <p>Plateforme de mathématiques – Enseignement secondaire</p>
+</header>
+
+<div class="container">
+
+    <!-- MENU DES CLASSES -->
+    <aside class="menu">
+        <h3>Les niveaux</h3>
+
+        <button class="active" onclick="showClass('4')">
+            4ème secondaire
+        </button>
+
+        <button onclick="showClass('3')">
+            3ème secondaire
+        </button>
+
+        <button onclick="showClass('2')">
+            2ème secondaire
+        </button>
+
+        <button onclick="showClass('1')">
+            1ère secondaire
+        </button>
+
+        <hr>
+        <p style="text-align:center">
+            <strong>Mathématiques</strong>
+        </p>
+    </aside>
+
+    <!-- SOMMAIRE -->
+    <main class="sommaire">
+        <h2 id="sommaireTitle">Sommaire du Tome 1</h2>
+
+        <div id="chapters"></div>
+    </main>
+
+    <!-- COUVERTURE ET PDF -->
+    <section class="lecteur">
+
+        <a class="action" href="#pdfViewer">
+            Consulter le fichier PDF
+        </a>
+
+        <div class="cover">
+            <h2>Mathématiques</h2>
+            <h2>4ème année secondaire</h2>
+            <p>Corrigés des exercices : Tome 1<br>
+            Lecteur par chapitre</p>
+        </div>
+
+        <a class="action" id="download"
+           href="Correction-Livre-Scolaire-4ème-MATHS-TOME1-1%20(1).pdf"
+           download>
+            Télécharger le PDF
+        </a>
+
+        <iframe id="pdfViewer"
+        title="Lecteur PDF"
+        src="Correction-Livre-Scolaire-4ème-MATHS-TOME1-1%20(1).pdf">
+        </iframe>
+
+    </section>
+
+</div>
+
+<footer>
+    <p>Math-Tunis-Medjeri © 2026</p>
+    <p>Apprendre les mathématiques autrement</p>
+</footer>
+
+<script>
+
+const books = {
+    4: {
+        title: "Sommaire du Tome 1",
+        pdf: "Correction-Livre-Scolaire-4ème-MATHS-TOME1-1%20(1).pdf",
+        chapters: [
+            ["Continuité et limites", 1],
+            ["Suites réelles", 14],
+            ["Dérivabilité", 34],
+            ["Fonctions réciproques", 62],
+            ["Primitives", 90],
+            ["Nombres complexes", 105],
+            ["Isométries du plan", 142],
+            ["Déplacement et antidéplacement", 158],
+            ["Divisibilité dans Z", 187]
+        ]
+    },
+
+    3: {
+        title: "3ème année secondaire",
+        pdf: "",
+        chapters: [
+            ["Fonctions numériques", 1],
+            ["Limites et continuité", 1],
+            ["Dérivation", 1],
+            ["Suites numériques", 1]
+        ]
+    },
+
+    2: {
+        title: "2ème année secondaire",
+        pdf: "",
+        chapters: [
+            ["Fonctions", 1],
+            ["Géométrie", 1],
+            ["Statistiques", 1]
+        ]
+    },
+
+    1: {
+        title: "1ère année secondaire",
+        pdf: "",
+        chapters: [
+            ["Calcul numérique", 1],
+            ["Algèbre", 1],
+            ["Géométrie", 1]
+        ]
+    }
+};
+
+function showClass(level) {
+
+    const book = books[level];
+
+    document.getElementById("sommaireTitle").textContent =
+        book.title;
+
+    const chapters = document.getElementById("chapters");
+    chapters.innerHTML = "";
+
+    book.chapters.forEach((chapter, index) => {
+
+        const div = document.createElement("div");
+        div.className = "chapter";
+
+        div.innerHTML = `
+            <strong>${index + 1}. ${chapter[0]}</strong>
+            <small>Début : page imprimée ${chapter[1]}</small>
+        `;
+
+        div.onclick = function() {
+            if (!book.pdf) {
+                alert("Le fichier PDF de cette classe n'est pas encore ajouté.");
+                return;
+            }
+
+            document.getElementById("pdfViewer").src =
+                book.pdf + "#page=" + chapter[1];
+
+            document.getElementById("download").href =
+                book.pdf;
+        };
+
+        chapters.appendChild(div);
+    });
+
+    if (book.pdf) {
+        document.getElementById("pdfViewer").src = book.pdf;
+        document.getElementById("download").href = book.pdf;
+    }
+}
+
+showClass("4");
+
+</script>
+
+</body>
+</html>
   <a class="level" href="#resources"><strong>4 ثانوي</strong>رياضيات</a>
    <a class="level" href="#resources"><strong>اقتصاد وتصرف</strong>موارد حسب المستوى</a>
   </div>
